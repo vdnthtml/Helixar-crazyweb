@@ -12,6 +12,8 @@ export default function Nav() {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
+    const links = ['Features', 'How it works']
+
     return (
         <nav
             style={{
@@ -40,19 +42,19 @@ export default function Nav() {
                     width: "100%",
                 }}
             >
-                {/* Logo — always visible */}
+                {/* Logo */}
                 <a href="/" style={{ display: 'flex', alignItems: 'center', gap: 4,
                     fontFamily: 'var(--font-ui)', fontSize: 16, fontWeight: 700,
                     color: 'var(--text-primary)', textDecoration: 'none' }}>
                     <span style={{ color: 'var(--orange)' }}>■</span> HELIXAR
                 </a>
 
-                {/* Desktop links — hide on mobile */}
+                {/* Desktop links */}
                 <nav style={{ display: 'flex', gap: 32 }}
                     className="mobile-hide">
-                    {['How it works', 'Pricing', 'Changelog'].map(link => (
+                    {links.map(link => (
                         <a key={link}
-                            href={link === 'How it works' ? '#how-it-works' : `#${link.toLowerCase()}`}
+                            href={`#${link.toLowerCase().replace(/ /g, '-')}`}
                             style={{ fontFamily: 'var(--font-ui)', fontSize: 14, fontWeight: 500,
                                 color: 'var(--text-body)', transition: 'color 120ms ease' }}
                             onMouseEnter={(e) => (e.currentTarget.style.color = "var(--text-primary)")}
@@ -60,12 +62,20 @@ export default function Nav() {
                             {link}
                         </a>
                     ))}
+                    <a
+                        href="/pricing"
+                        style={{ fontFamily: 'var(--font-ui)', fontSize: 14, fontWeight: 500,
+                            color: 'var(--text-body)', transition: 'color 120ms ease' }}
+                        onMouseEnter={(e) => (e.currentTarget.style.color = "var(--text-primary)")}
+                        onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-body)")}>
+                        Pricing
+                    </a>
                 </nav>
 
-                {/* Desktop CTA — hide on mobile */}
+                {/* Desktop CTA */}
                 <a href="/signup" className="mobile-hide" style={{ textDecoration: 'none' }}>
                     <button className="btn-primary" style={{ height: 40, padding: '0 20px', fontSize: 14 }}>
-                        Add to Slack
+                        Sign in with Google →
                     </button>
                 </a>
 
@@ -75,7 +85,7 @@ export default function Nav() {
                     <a href="/signup" style={{ textDecoration: 'none' }}>
                         <button className="btn-primary"
                             style={{ height: 36, padding: '0 14px', fontSize: 13 }}>
-                            Add to Slack
+                            Get Started
                         </button>
                     </a>
                     <button
@@ -111,9 +121,9 @@ export default function Nav() {
                     padding: '16px 20px 24px',
                     zIndex: 99,
                 }}>
-                    {['How it works', 'Pricing', 'Changelog'].map(link => (
+                    {links.map(link => (
                         <a key={link}
-                            href={link === 'How it works' ? '#how-it-works' : `#${link.toLowerCase()}`}
+                            href={`#${link.toLowerCase().replace(/ /g, '-')}`}
                             onClick={() => setMenuOpen(false)}
                             style={{ display: 'block', fontFamily: 'var(--font-ui)', fontSize: 16,
                                 fontWeight: 500, color: 'var(--text-primary)',

@@ -6,18 +6,18 @@ import FadeUp from './FadeUp'
 
 const plans = [
     {
-        name: 'Starter', desc: 'For freelancers and small teams.', yearly: '20', monthly: '29',
-        body: '1 Slack workspace, 3 reports per month, 2 monitored brands, and basic memory.',
-        cta: 'Start Free — 14 days', ctaClass: 'btn-secondary', featured: false
+        name: 'Starter', desc: 'For individuals and small teams.', yearly: '29', monthly: '39',
+        features: ['3 active agents', '1,000 tasks/month', 'Basic memory', 'Community support'],
+        cta: 'Sign in with Google →', ctaClass: 'btn-secondary', featured: false
     },
     {
-        name: 'Pro', desc: 'For agencies and growing teams.', yearly: '49', monthly: '69',
-        body: '3 workspaces, unlimited reports, 10 monitored brands, full AI memory, and priority support.',
-        cta: 'Start Free — 14 days', ctaClass: 'btn-primary', featured: true
+        name: 'Pro', desc: 'For teams shipping agents at scale.', yearly: '79', monthly: '99',
+        features: ['Unlimited agents', '50,000 tasks/month', 'Full memory & learning', 'Priority support', 'Custom integrations'],
+        cta: 'Sign in with Google →', ctaClass: 'btn-primary', featured: true
     },
     {
-        name: 'Enterprise', desc: 'Forward-deployed setup for large teams.', yearly: null, monthly: null,
-        body: 'Unlimited workspaces, forward-deployed setup, custom model training, dedicated Slack channel, SOC 2 compliant, and SLA guarantees.',
+        name: 'Enterprise', desc: 'Forward-deployed setup for large orgs.', yearly: null, monthly: null,
+        features: ['Unlimited everything', 'Dedicated infrastructure', 'Custom model training', 'SLA guarantees', 'SOC 2 compliant'],
         cta: 'Talk to us', ctaClass: 'btn-secondary', featured: false
     },
 ]
@@ -25,7 +25,7 @@ const plans = [
 export default function Pricing() {
     const [yearly, setYearly] = useState(true)
 
-    const trustBadges = ['● NO CREDIT CARD', '● CANCEL ANYTIME', '● GDPR COMPLIANT', '● SOC 2 READY', '● SLACK CERTIFIED']
+    const trustBadges = ['NO CREDIT CARD', 'CANCEL ANYTIME', 'GDPR COMPLIANT', 'SOC 2 READY']
 
     return (
         <section id="pricing" style={{ background: 'var(--bg-base)' }}>
@@ -39,12 +39,8 @@ export default function Pricing() {
                 </FadeUp>
 
                 <FadeUp delay={0.08}>
-                    <div style={{
-                        marginTop: 16, fontFamily: 'var(--font-display)',
-                        fontSize: 'clamp(40px,8vw,80px)', lineHeight: 0.9,
-                        color: 'var(--text-primary)',
-                    }}>
-                        SIMPLE. <span className="stamp">TWO OPTIONS.</span>
+                    <div className="section-headline" style={{ marginTop: 16 }}>
+                        SIMPLE. <span className="stamp">PRICING.</span>
                     </div>
                 </FadeUp>
 
@@ -53,7 +49,7 @@ export default function Pricing() {
                         marginTop: 28, display: 'inline-flex',
                         border: '1px solid var(--border)', borderRadius: 6, overflow: 'hidden',
                     }}>
-                        {[{ label: 'Monthly', val: false }, { label: yearly ? 'Yearly  SAVE 31%' : 'Yearly', val: true }].map(opt => (
+                        {[{ label: 'Monthly', val: false }, { label: yearly ? 'Yearly  SAVE 28%' : 'Yearly', val: true }].map(opt => (
                             <button key={String(opt.val)} onClick={() => setYearly(opt.val)} style={{
                                 padding: '8px 20px', fontSize: 14, fontWeight: 500, border: 'none',
                                 background: yearly === opt.val ? 'var(--orange)' : 'transparent',
@@ -107,9 +103,15 @@ export default function Pricing() {
                                     </div>
                                 )}
 
-                                <p style={{ fontFamily: 'var(--font-ui)', fontSize: 15, color: 'var(--text-body)', lineHeight: 1.65, marginTop: 24 }}>
-                                    {plan.body}
-                                </p>
+                                {/* Feature list with orange dots */}
+                                <div style={{ marginTop: 24, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                                    {plan.features.map(feature => (
+                                        <div key={feature} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                                            <div style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--orange)', flexShrink: 0 }} />
+                                            <span style={{ fontFamily: 'var(--font-ui)', fontSize: 15, color: 'var(--text-body)', lineHeight: 1.4 }}>{feature}</span>
+                                        </div>
+                                    ))}
+                                </div>
 
                                 <div style={{ marginTop: 'auto', paddingTop: 32 }}>
                                     <a href={plan.name === 'Enterprise' ? 'mailto:hello@helixar.com' : '/signup'} style={{ textDecoration: 'none' }}>
@@ -128,7 +130,14 @@ export default function Pricing() {
                         </p>
                         <div style={{ marginTop: 16, display: 'flex', gap: 24, justifyContent: 'center', flexWrap: 'wrap' }}>
                             {trustBadges.map(t => (
-                                <span key={t} style={{ fontFamily: 'var(--font-mono)', fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-muted)' }}>{t}</span>
+                                <span key={t} style={{
+                                    fontFamily: 'var(--font-mono)', fontSize: 10, textTransform: 'uppercase',
+                                    letterSpacing: '0.1em', color: 'var(--text-muted)',
+                                    display: 'flex', alignItems: 'center', gap: 6,
+                                }}>
+                                    <div style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--orange)' }} />
+                                    {t}
+                                </span>
                             ))}
                         </div>
                     </div>

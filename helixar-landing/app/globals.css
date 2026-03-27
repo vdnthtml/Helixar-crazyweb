@@ -2,17 +2,15 @@
 
 :root {
   --bg-base: #F5F2EE;
-  --bg-alt: #ECEAE6;
-  --bg-card: #FAF9F7;
-  --bg-dark: #0D0C0A;
-  --bg-dark-surface: #161412;
-  --bg-dark-raised: #1E1C19;
+  --bg-alt: #EDEBE8;
+  --bg-card: #FAFAF8;
+  --bg-dark: #1A1D21;
 
-  --text-primary: #2A2825;
-  --text-body: #6B6869;
+  --text-primary: #1A1916;
+  --text-body: #6B6B72;
   --text-muted: #A09D9A;
   --text-inverse: #FAF9F7;
-  --text-inverse-body: #6B6869;
+  --text-inverse-body: #6B6B72;
   --text-inverse-muted: #A09D9A;
 
   --orange: #FF5E2C;
@@ -20,7 +18,7 @@
   --orange-dim: #FFE4D9;
   --orange-glow: rgba(255, 94, 44, 0.22);
 
-  --border: #E2DED9;
+  --border: #E8E4DF;
   --border-dark: rgba(255, 255, 255, 0.06);
   --border-dark-strong: rgba(255, 255, 255, 0.12);
 
@@ -54,7 +52,7 @@
 
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
   --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.08);
-  --shadow-screenshot: 0 24px 80px rgba(0, 0, 0, 0.18);
+  --shadow-dark-panel: 0 12px 40px rgba(0, 0, 0, 0.2);
   --shadow-orange: 0 8px 24px rgba(255, 94, 44, 0.30);
 }
 
@@ -74,7 +72,7 @@ body {
   background: var(--bg-base);
   color: var(--text-primary);
   font-family: var(--font-ui);
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
@@ -111,14 +109,14 @@ button {
 
 .ticket-label {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--orange);
-  background: var(--orange-dim);
-  border: 1px solid rgba(255, 94, 44, 0.30);
-  padding: 4px 10px;
-  border-radius: 0;
+  color: var(--text-primary);
+  background: transparent;
+  border: 1px solid #E8E4DF;
+  padding: 6px 10px;
+  border-radius: 4px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -128,6 +126,7 @@ button {
   content: '';
   width: 4px;
   height: 4px;
+  border-radius: 50%;
   background: var(--orange);
   flex-shrink: 0;
   display: block;
@@ -135,14 +134,14 @@ button {
 
 .ticket-label-dark {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--orange);
   background: rgba(255, 94, 44, 0.10);
   border: 1px solid rgba(255, 94, 44, 0.25);
-  padding: 4px 10px;
-  border-radius: 0;
+  padding: 6px 10px;
+  border-radius: 4px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -152,29 +151,10 @@ button {
   content: '';
   width: 4px;
   height: 4px;
+  border-radius: 50%;
   background: var(--orange);
   flex-shrink: 0;
   display: block;
-}
-
-.command-block {
-  font-family: var(--font-mono);
-  font-size: 14px;
-  font-weight: 500;
-  background: var(--bg-dark);
-  color: var(--text-inverse);
-  padding: 10px 20px;
-  border-radius: var(--r-sm);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  width: fit-content;
-  white-space: nowrap;
-}
-
-.command-block .prompt {
-  color: var(--orange);
-  font-weight: 500;
 }
 
 .bg-word {
@@ -198,12 +178,24 @@ button {
   opacity: 0.03;
 }
 
+/* ── DOT INDICATOR (replaces all checkmarks) ── */
+.dot-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+/* ── BUTTONS ── */
+
 .btn-primary {
   background: var(--orange);
   color: #fff;
-  height: 44px;
-  padding: 0 24px;
-  font-size: 14px;
+  height: 56px;
+  padding: 0 28px;
+  font-size: 16px;
   font-weight: 600;
   border-radius: var(--r-md);
   border: none;
@@ -216,7 +208,7 @@ button {
 
 .btn-primary:hover {
   background: var(--orange-hover);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
   box-shadow: var(--shadow-orange);
 }
 
@@ -226,10 +218,10 @@ button {
 
 .btn-secondary {
   background: transparent;
-  color: var(--text-body);
-  height: 44px;
-  padding: 0 24px;
-  font-size: 14px;
+  color: var(--text-primary);
+  height: 56px;
+  padding: 0 28px;
+  font-size: 16px;
   font-weight: 500;
   border: 1px solid var(--border);
   border-radius: var(--r-md);
@@ -239,14 +231,14 @@ button {
 }
 
 .btn-secondary:hover {
-  border-color: var(--text-body);
+  text-decoration: underline;
   color: var(--text-primary);
 }
 
 .btn-ghost {
   background: transparent;
-  color: var(--text-muted);
-  font-size: 14px;
+  color: var(--text-body);
+  font-size: 16px;
   font-weight: 500;
   border: none;
   padding: 0;
@@ -255,6 +247,7 @@ button {
 
 .btn-ghost:hover {
   color: var(--text-primary);
+  text-decoration: underline;
 }
 
 .btn-ghost-dark {
@@ -263,16 +256,37 @@ button {
 
 .btn-ghost-dark:hover {
   color: var(--text-inverse);
+  text-decoration: underline;
 }
 
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
+/* ── DARK PANEL ── */
+.dark-panel {
+  background: var(--bg-dark);
+  border-radius: 12px;
+  box-shadow: var(--shadow-dark-panel);
+  overflow: hidden;
+}
 
-  to {
-    transform: translateX(-50%);
-  }
+/* ── SECTION HEADLINE (display font) ── */
+.section-headline {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 8vw, 120px);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.section-headline-dark {
+  color: var(--text-inverse);
+}
+
+/* ── SUBHEAD ── */
+.subhead {
+  font-family: var(--font-ui);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -291,6 +305,10 @@ button {
   :root {
     --content-pad: 24px;
     --section-pad: 64px;
+  }
+
+  body {
+    font-size: 16px;
   }
 
   /* Layout */
@@ -313,9 +331,9 @@ button {
   }
 
   /* Typography */
-  .mobile-headline-lg { font-size: clamp(52px, 14vw, 72px) !important; }
-  .mobile-headline-md { font-size: clamp(40px, 11vw, 56px) !important; }
-  .mobile-headline-sm { font-size: clamp(32px, 9vw, 44px) !important; }
+  .section-headline {
+    font-size: clamp(40px, 11vw, 72px) !important;
+  }
 
   /* Buttons */
   .btn-primary, .btn-secondary {
@@ -330,17 +348,5 @@ button {
 
   .auth-left {
     display: none !important;
-  }
-
-  /* HowItWorks row 2 — text first on mobile */
-  .feature-row-reversed .feature-text  { order: 0; }
-  .feature-row-reversed .feature-image { order: 1; }
-
-  /* Command blocks — prevent overflow */
-  .command-block {
-    max-width: 100%;
-    white-space: normal;
-    word-break: break-word;
-    overflow-wrap: anywhere;
   }
 }

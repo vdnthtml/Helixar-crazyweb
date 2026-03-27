@@ -5,19 +5,19 @@ import FadeUp from './FadeUp'
 export default function Testimonials() {
     const quotes = [
         {
-            quote: 'I used to spend Monday mornings building competitor reports. Now I type one command and have a full brief before my first call. That time went straight into client strategy.',
+            quote: 'Our research agent feeds our content agent. We went from 2 days of manual work to 15 minutes of review.',
             name: 'Sarah Chen',
-            role: 'Head of Marketing, Arch Software',
+            role: 'VP of Engineering, Arch Software',
         },
         {
-            quote: "Client asked what their top competitor was doing on TikTok. I had the data. They didn\u2019t. We got the contract.",
+            quote: 'I correct it once on tone, it never forgets. That\'s not automation — that\'s a employee.',
             name: 'Marcus Webb',
-            role: 'Freelance Brand Strategist',
+            role: 'Founder, Webb Ventures',
         },
         {
-            quote: 'After 90 days, Helixar knew our vertical better than most junior marketers. The recommendations went from decent to genuinely surprising.',
+            quote: 'Created from Slack, runs without me. I just get the briefs.',
             name: 'Riya Nair',
-            role: 'Growth Lead, Voltara Labs',
+            role: 'Head of Operations, Voltara Labs',
         },
     ]
 
@@ -33,12 +33,9 @@ export default function Testimonials() {
                 </FadeUp>
 
                 <FadeUp delay={0.08}>
-                    <h2 style={{
-                        marginTop: 16, fontFamily: 'var(--font-ui)', fontSize: 40,
-                        fontWeight: 700, color: 'var(--text-primary)', letterSpacing: '-0.03em',
-                    }}>
-                        From people who made the switch.
-                    </h2>
+                    <div className="section-headline" style={{ marginTop: 16 }}>
+                        REAL RESULTS. <span className="stamp">NOT REAL QUOTES YET.</span>
+                    </div>
                 </FadeUp>
 
                 <div style={{
@@ -52,9 +49,15 @@ export default function Testimonials() {
                                     fontFamily: 'var(--font-ui)', fontSize: 16,
                                     fontStyle: 'italic', color: 'var(--text-body)', lineHeight: 1.7,
                                 }}>&ldquo;{q.quote}&rdquo;</p>
-                                <div style={{ marginTop: 16 }}>
-                                    <div style={{ fontFamily: 'var(--font-ui)', fontSize: 14, fontWeight: 600, color: 'var(--text-primary)' }}>{q.name}</div>
-                                    <div style={{ fontFamily: 'var(--font-ui)', fontSize: 13, color: 'var(--text-muted)', marginTop: 2 }}>{q.role}</div>
+                                <div style={{ marginTop: 16, display: 'flex', alignItems: 'center', gap: 10 }}>
+                                    <div style={{
+                                        width: 6, height: 6, borderRadius: '50%',
+                                        background: 'var(--orange)',
+                                    }} />
+                                    <div>
+                                        <div style={{ fontFamily: 'var(--font-ui)', fontSize: 14, fontWeight: 600, color: 'var(--text-primary)' }}>{q.name}</div>
+                                        <div style={{ fontFamily: 'var(--font-ui)', fontSize: 13, color: 'var(--text-muted)', marginTop: 2 }}>{q.role}</div>
+                                    </div>
                                 </div>
                             </div>
                         </FadeUp>

@@ -1,10 +1,12 @@
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
-import Marquee from "./components/Marquee";
+import Problem from "./components/Problem";
+import TheFix from "./components/TheFix";
+import Remotes from "./components/Remotes";
+import Features from "./components/Features";
 import HowItWorks from "./components/HowItWorks";
-import TheMath from "./components/TheMath";
 import Testimonials from "./components/Testimonials";
-import Pricing from "./components/Pricing";
+
 import FinalCTA from "./components/FinalCTA";
 import Footer from "./components/Footer";
 
@@ -14,11 +16,13 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Marquee />
+        <Problem />
+        <TheFix />
+        <Remotes />
+        <Features />
         <HowItWorks />
-        <TheMath />
         <Testimonials />
-        <Pricing />
+
         <FinalCTA />
       </main>
       <Footer />

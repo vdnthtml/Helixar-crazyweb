@@ -1,263 +1,290 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { useState, useEffect } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import FadeUp from './FadeUp'
 
+const steps = [
+    {
+        step: '01',
+        label: 'DEFINE',
+        headline: 'Tell it what to do.',
+        body: 'Describe your agent\'s purpose in plain language. Set goals, constraints, and data sources. The builder translates intent into architecture.',
+        color: 'var(--orange)',
+    },
+    {
+        step: '02',
+        label: 'DEPLOY',
+        headline: 'Ship it in one click.',
+        body: 'Your agent goes live instantly with built-in monitoring, error recovery, and auto-scaling. No DevOps, no infra, no waiting.',
+        color: '#28C840',
+    },
+    {
+        step: '03',
+        label: 'IMPROVE',
+        headline: 'It gets smarter every day.',
+        body: 'Every interaction compounds. Your agent learns from corrections, adapts to new patterns, and surfaces insights you didn\'t ask for.',
+        color: '#69C9D0',
+    },
+]
+
 export default function HowItWorks() {
-    const rows = [
-        {
-            step: '01',
-            command: '@helixar report [brand]',
-            headline: 'A full competitor brief in under 5 minutes.',
-            body: 'Helixar scrapes 6 platforms simultaneously and generates a ranked brief — content volume, engagement rates, top formats, winning hooks, and your specific content gaps.',
-            textSide: 'left' as const,
-            bg: 'var(--bg-base)',
-            screenshot: 'brief' as const,
-            floatDelay: 0,
-        },
-        {
-            step: '02',
-            command: '@helixar monitor [brand]',
-            headline: 'Never miss a competitor move.',
-            body: 'Set monitoring for any brand. A weekly digest lands in Slack every Monday — spikes, new campaigns, follower shifts, anything that changed in the last 7 days.',
-            textSide: 'right' as const,
-            bg: 'var(--bg-alt)',
-            screenshot: 'monitor' as const,
-            floatDelay: 1.3,
-        },
-        {
-            step: '03',
-            command: '@helixar what do we know about [brand]?',
-            headline: "Everything it\u2019s ever learned. Instantly recalled.",
-            body: "Every data point from your first report to today — campaign shifts, platform changes — cross-referenced and searchable in seconds. It never starts from zero.",
-            textSide: 'left' as const,
-            bg: 'var(--bg-base)',
-            screenshot: 'memory' as const,
-            floatDelay: 0.7,
-        },
-    ]
+    const [activeStep, setActiveStep] = useState(0)
+
+    // Continuous cycling animation
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setActiveStep(prev => (prev + 1) % steps.length)
+        }, 4000)
+        return () => clearInterval(interval)
+    }, [])
 
     return (
-        <section id="how-it-works" style={{ position: 'relative', overflow: 'hidden' }}>
-            {/* Header */}
-            <div style={{
-                background: 'var(--bg-base)',
-                padding: 'clamp(48px, 8vw, 96px) clamp(20px, 5vw, 48px) clamp(36px, 6vw, 72px)',
-                maxWidth: 'var(--max-width)', margin: '0 auto',
-                position: 'relative', zIndex: 1,
-            }}>
-                <div className="bg-word">COMMANDS</div>
+        <section id="how-it-works" style={{ background: 'var(--bg-dark)', position: 'relative', overflow: 'hidden' }}>
+            <div className="bg-word bg-word-dark">LOOP</div>
 
+            <div style={{
+                position: 'relative', zIndex: 1,
+                maxWidth: 'var(--max-width)', margin: '0 auto',
+                padding: 'clamp(64px, 8vw, 96px) clamp(20px, 5vw, 48px)',
+            }}>
                 <FadeUp delay={0}>
-                    <div className="ticket-label">HOW IT WORKS</div>
+                    <div className="ticket-label-dark">THE LOOP</div>
                 </FadeUp>
 
                 <FadeUp delay={0.08}>
-                    <div style={{
-                        marginTop: 16, fontFamily: 'var(--font-display)',
-                        fontSize: 'clamp(60px,7vw,88px)', lineHeight: 0.9,
-                        color: 'var(--text-primary)',
-                    }}>
-                        <div>THREE COMMANDS.</div>
-                        <div>THAT&apos;S THE <span className="stamp">WHOLE PRODUCT.</span></div>
+                    <div className="section-headline section-headline-dark" style={{ marginTop: 16 }}>
+                        <div>DEFINE. DEPLOY.</div>
+                        <div><span className="stamp">IMPROVE.</span> REPEAT.</div>
                     </div>
                 </FadeUp>
 
                 <FadeUp delay={0.16}>
                     <p style={{
-                        marginTop: 16, fontFamily: 'var(--font-ui)',
-                        fontSize: 16, color: 'var(--text-body)',
+                        marginTop: 20, fontFamily: 'var(--font-ui)',
+                        fontSize: 18, color: 'var(--text-inverse-body)', maxWidth: 520,
                     }}>
-                        No dashboards. No onboarding. Just type in Slack.
+                        A continuous improvement loop that makes your agents compound in capability.
                     </p>
                 </FadeUp>
-            </div>
 
-            {/* Rows */}
-            {rows.map((row) => {
-                const textCol = (
-                    <div key="text">
-                        <FadeUp delay={0}>
-                            <div style={{
-                                fontFamily: 'var(--font-mono)', fontSize: 11,
-                                textTransform: 'uppercase', letterSpacing: '0.1em',
-                                color: 'var(--text-muted)',
-                            }}>{row.step}</div>
-                        </FadeUp>
+                {/* Step selector + content */}
+                <div style={{
+                    marginTop: 64, display: 'grid',
+                    gridTemplateColumns: '1fr 1fr',
+                    gap: 'clamp(32px, 5vw, 64px)', alignItems: 'start',
+                }} className="mobile-stack">
 
-                        <FadeUp delay={0.06}>
-                            <div className="command-block" style={{ marginTop: 8 }}>
-                                <span className="prompt">&gt;</span> {row.command}
-                            </div>
-                        </FadeUp>
+                    {/* Left: Step tabs */}
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
+                        {steps.map((step, i) => (
+                            <motion.div
+                                key={step.step}
+                                onClick={() => setActiveStep(i)}
+                                style={{
+                                    padding: '24px 20px',
+                                    borderLeft: `3px solid ${activeStep === i ? step.color : 'rgba(255,255,255,0.06)'}`,
+                                    cursor: 'pointer',
+                                    transition: 'border-color 300ms ease',
+                                }}
+                            >
+                                <div style={{
+                                    fontFamily: 'var(--font-mono)', fontSize: 12,
+                                    textTransform: 'uppercase', letterSpacing: '0.1em',
+                                    color: activeStep === i ? step.color : '#A09D9A',
+                                    marginBottom: 8, transition: 'color 300ms ease',
+                                    display: 'flex', alignItems: 'center', gap: 8,
+                                }}>
+                                    <div style={{
+                                        width: 6, height: 6, borderRadius: '50%',
+                                        background: activeStep === i ? step.color : '#A09D9A',
+                                        transition: 'background 300ms ease',
+                                    }} />
+                                    {step.label}
+                                </div>
+                                <h3 style={{
+                                    fontFamily: 'var(--font-ui)', fontSize: 22, fontWeight: 700,
+                                    color: activeStep === i ? '#FAF9F7' : '#6B6B72',
+                                    transition: 'color 300ms ease',
+                                }}>{step.headline}</h3>
+                                <AnimatePresence>
+                                    {activeStep === i && (
+                                        <motion.p
+                                            initial={{ opacity: 0, height: 0 }}
+                                            animate={{ opacity: 1, height: 'auto' }}
+                                            exit={{ opacity: 0, height: 0 }}
+                                            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                                            style={{
+                                                fontFamily: 'var(--font-ui)', fontSize: 15,
+                                                color: '#6B6B72', lineHeight: 1.65, marginTop: 8,
+                                                overflow: 'hidden',
+                                            }}
+                                        >{step.body}</motion.p>
+                                    )}
+                                </AnimatePresence>
 
-                        <FadeUp delay={0.12}>
-                            <h3 style={{
-                                marginTop: 20, fontFamily: 'var(--font-ui)',
-                                fontSize: 'clamp(22px,2.5vw,30px)', fontWeight: 700,
-                                color: 'var(--text-primary)', letterSpacing: '-0.02em',
-                                lineHeight: 1.2,
-                            }}>{row.headline}</h3>
-                        </FadeUp>
-
-                        <FadeUp delay={0.18}>
-                            <p style={{
-                                marginTop: 12, fontFamily: 'var(--font-ui)',
-                                fontSize: 15, color: 'var(--text-body)',
-                                lineHeight: 1.65, maxWidth: '100%',
-                            }}>{row.body}</p>
-                        </FadeUp>
+                                {/* Progress bar */}
+                                {activeStep === i && (
+                                    <motion.div
+                                        style={{
+                                            height: 2, background: 'rgba(255,255,255,0.06)',
+                                            borderRadius: 1, marginTop: 12, overflow: 'hidden',
+                                        }}
+                                    >
+                                        <motion.div
+                                            key={`progress-${i}-${activeStep}`}
+                                            initial={{ width: '0%' }}
+                                            animate={{ width: '100%' }}
+                                            transition={{ duration: 4, ease: 'linear' }}
+                                            style={{ height: '100%', background: step.color, borderRadius: 1 }}
+                                        />
+                                    </motion.div>
+                                )}
+                            </motion.div>
+                        ))}
                     </div>
-                )
 
-                const screenshotCol = (
-                    <FadeUp key="screenshot" delay={0.10}>
-                        <motion.div
-                            animate={{ y: [0, -8, 0] }}
-                            transition={{ duration: 4, ease: 'easeInOut', repeat: Infinity, repeatType: 'loop', delay: row.floatDelay }}
-                        >
-                            {row.screenshot === 'brief' && <BriefScreenshot />}
-                            {row.screenshot === 'monitor' && <MonitorScreenshot />}
-                            {row.screenshot === 'memory' && <MemoryScreenshot />}
-                        </motion.div>
-                    </FadeUp>
-                )
-
-                const isReversed = row.textSide === 'right'
-
-                return (
-                    <div key={row.step} style={{
-                        borderTop: '1px solid var(--border)', background: row.bg,
-                        padding: 'clamp(48px, 7vw, 72px) clamp(20px, 5vw, 48px)',
-                    }}>
-                        <div
-                            className={isReversed ? 'feature-row-reversed' : undefined}
-                            style={{
-                                maxWidth: 'var(--max-width)', margin: '0 auto',
-                                display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-                                gap: 'clamp(32px, 5vw, 64px)', alignItems: 'center',
-                            }}
-                        >
-                            <div className={isReversed ? 'feature-text' : undefined} style={isReversed ? { order: 0 } : undefined}>
-                                {textCol}
-                            </div>
-                            <div className={isReversed ? 'feature-image' : undefined} style={isReversed ? { order: 1 } : undefined}>
-                                {screenshotCol}
-                            </div>
+                    {/* Right: Animated dark panel */}
+                    <FadeUp delay={0.2}>
+                        <div className="dark-panel" style={{ padding: 24, minHeight: 340 }}>
+                            <AnimatePresence mode="wait">
+                                <motion.div
+                                    key={activeStep}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: -20 }}
+                                    transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                                >
+                                    {activeStep === 0 && <DefineMockup />}
+                                    {activeStep === 1 && <DeployMockup />}
+                                    {activeStep === 2 && <ImproveMockup />}
+                                </motion.div>
+                            </AnimatePresence>
                         </div>
-                    </div>
-                )
-            })}
+                    </FadeUp>
+                </div>
+            </div>
         </section>
     )
 }
 
-/* ── Screenshot Variants ── */
+/* ── Step Mockups ── */
 
-function WindowChrome({ channel }: { channel: string }) {
+function DefineMockup() {
     return (
-        <div style={{
-            height: 40, background: '#1A1816',
-            borderBottom: '1px solid rgba(255,255,255,0.06)',
-            padding: '0 16px', display: 'flex', alignItems: 'center', gap: 8,
-        }}>
-            <div style={{ display: 'flex', gap: 6 }}>
-                {['#FF5F57', '#FEBC2E', '#28C840'].map(c => (
-                    <div key={c} style={{ width: 12, height: 12, borderRadius: '50%', background: c }} />
-                ))}
+        <div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: '#A09D9A', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 16 }}>
+                AGENT CONFIGURATION
             </div>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: 'rgba(250,249,247,0.7)', marginLeft: 8 }}>
-                {channel}
-            </span>
+            {[
+                { field: 'Name', value: 'Market Research Agent' },
+                { field: 'Objective', value: 'Monitor competitor pricing and product launches' },
+                { field: 'Schedule', value: 'Every 6 hours' },
+                { field: 'Output', value: 'Structured report + webhook alert' },
+            ].map((item, i) => (
+                <motion.div
+                    key={item.field}
+                    initial={{ opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.4, delay: i * 0.1 }}
+                    style={{
+                        display: 'flex', gap: 12, padding: '10px 0',
+                        borderBottom: '1px solid rgba(255,255,255,0.04)',
+                    }}
+                >
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--orange)', width: 70, flexShrink: 0, textTransform: 'uppercase' }}>{item.field}</span>
+                    <span style={{ fontFamily: 'var(--font-ui)', fontSize: 13, color: '#FAF9F7' }}>{item.value}</span>
+                </motion.div>
+            ))}
+            <motion.button
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.5 }}
+                style={{
+                    marginTop: 20, background: 'var(--orange)', color: '#fff',
+                    border: 'none', borderRadius: 6, padding: '10px 20px',
+                    fontFamily: 'var(--font-ui)', fontSize: 13, fontWeight: 600, cursor: 'pointer',
+                }}
+            >Deploy Agent →</motion.button>
         </div>
     )
 }
 
-function BriefScreenshot() {
-    const briefRows = [
-        { dot: '#E1306C', label: 'Content Volume', value: '847 posts/month' },
-        { dot: '#69C9D0', label: 'Avg Engagement', value: '4.2%', delta: '+12%' },
-        { dot: '#FF0000', label: 'Top Format', value: 'Reels (63% of top posts)' },
-        { dot: '#FAF9F7', label: 'Winning Hook', value: '"Before/After transformations"' },
+function DeployMockup() {
+    return (
+        <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: '#A09D9A', textTransform: 'uppercase', letterSpacing: '0.1em' }}>DEPLOYMENT LOG</span>
+                <motion.div
+                    animate={{ opacity: [1, 0.3, 1] }}
+                    transition={{ duration: 1.5, repeat: Infinity }}
+                    style={{ display: 'flex', alignItems: 'center', gap: 6 }}
+                >
+                    <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#28C840' }} />
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: '#28C840' }}>RUNNING</span>
+                </motion.div>
+            </div>
+            {[
+                { time: '00:00', text: 'Agent initialized', status: 'done' },
+                { time: '00:01', text: 'Data sources connected (3/3)', status: 'done' },
+                { time: '00:02', text: 'First run completed — 12 results', status: 'done' },
+                { time: '00:03', text: 'Monitoring active', status: 'active' },
+            ].map((log, i) => (
+                <motion.div
+                    key={log.time}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.3, delay: i * 0.15 }}
+                    style={{ display: 'flex', gap: 10, padding: '8px 0', borderBottom: '1px solid rgba(255,255,255,0.04)', alignItems: 'center' }}
+                >
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: '#A09D9A', width: 40, flexShrink: 0 }}>{log.time}</span>
+                    <div style={{
+                        width: 6, height: 6, borderRadius: '50%',
+                        background: log.status === 'active' ? '#28C840' : 'rgba(255,255,255,0.2)',
+                    }} />
+                    <span style={{ fontFamily: 'var(--font-ui)', fontSize: 13, color: log.status === 'active' ? '#FAF9F7' : '#6B6B72' }}>{log.text}</span>
+                </motion.div>
+            ))}
+        </div>
+    )
+}
+
+function ImproveMockup() {
+    const weeks = [
+        { week: 'W1', accuracy: 72, tasks: 34 },
+        { week: 'W2', accuracy: 81, tasks: 89 },
+        { week: 'W3', accuracy: 88, tasks: 156 },
+        { week: 'W4', accuracy: 94, tasks: 247 },
     ]
     return (
-        <div style={{ background: '#0D0C0A', borderRadius: 12, overflow: 'hidden', boxShadow: '0 24px 80px rgba(0,0,0,0.18)' }}>
-            <WindowChrome channel="# marketing-intel" />
-            <div style={{ padding: 16 }}>
-                <div style={{ background: '#1E1C19', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 6, padding: 14 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-                        <span style={{ fontFamily: 'var(--font-ui)', fontSize: 13, fontWeight: 600, color: '#FAF9F7' }}>Nike Competitor Brief</span>
-                        <span style={{ fontFamily: 'var(--font-ui)', fontSize: 11, color: '#A09D9A' }}>Generated 10:07 AM</span>
-                    </div>
-                    <div style={{ borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: 10, display: 'flex', flexDirection: 'column', gap: 8 }}>
-                        {briefRows.map(r => (
-                            <div key={r.label} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                                <div style={{ width: 8, height: 8, borderRadius: '50%', background: r.dot, flexShrink: 0 }} />
-                                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#A09D9A', width: 120, flexShrink: 0 }}>{r.label}</span>
-                                <span style={{ fontFamily: 'var(--font-ui)', fontSize: 13, color: '#FAF9F7' }}>{r.value}</span>
-                                {r.delta && <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, background: 'rgba(255,94,44,0.15)', color: 'var(--orange)', padding: '1px 5px', borderRadius: 3 }}>{r.delta}</span>}
-                            </div>
-                        ))}
-                    </div>
-                    <div style={{ display: 'flex', gap: 6, marginTop: 12 }}>
-                        {['View Full Brief ↗', 'Monitor Nike'].map(label => (
-                            <button key={label} style={{ fontFamily: 'var(--font-ui)', fontSize: 12, color: '#A09D9A', background: 'transparent', border: '1px solid rgba(255,255,255,0.12)', padding: '4px 10px', borderRadius: 4, cursor: 'pointer' }}>{label}</button>
-                        ))}
-                    </div>
-                </div>
+        <div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: '#A09D9A', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 16 }}>
+                IMPROVEMENT METRICS
             </div>
-        </div>
-    )
-}
-
-function MonitorScreenshot() {
-    return (
-        <div style={{ background: '#0D0C0A', borderRadius: 12, overflow: 'hidden', boxShadow: '0 24px 80px rgba(0,0,0,0.18)' }}>
-            <WindowChrome channel="# marketing-intel" />
-            <div style={{ padding: 16 }}>
-                <div style={{ fontFamily: 'var(--font-ui)', fontSize: 13, fontWeight: 600, color: '#FAF9F7', marginBottom: 8 }}>Nike Weekly Digest — Mar 10</div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                    <div style={{ fontFamily: 'var(--font-ui)', fontSize: 13, color: '#FAF9F7' }}>
-                        <span style={{ color: 'var(--orange)' }}>↑ 23%</span> engagement spike on Reels
+            {weeks.map((w, i) => (
+                <motion.div
+                    key={w.week}
+                    initial={{ opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.4, delay: i * 0.12 }}
+                    style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '8px 0', borderBottom: '1px solid rgba(255,255,255,0.04)' }}
+                >
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: '#A09D9A', width: 28, flexShrink: 0 }}>{w.week}</span>
+                    <div style={{ flex: 1, height: 6, background: 'rgba(255,255,255,0.06)', borderRadius: 3, overflow: 'hidden' }}>
+                        <motion.div
+                            initial={{ width: '0%' }}
+                            animate={{ width: `${w.accuracy}%` }}
+                            transition={{ duration: 0.8, delay: 0.3 + i * 0.15, ease: [0.16, 1, 0.3, 1] }}
+                            style={{ height: '100%', background: `var(--orange)`, borderRadius: 3 }}
+                        />
                     </div>
-                    <div style={{ fontFamily: 'var(--font-ui)', fontSize: 13, color: '#FAF9F7' }}>
-                        Launched new campaign: <strong>#JustDoMore</strong>
-                    </div>
-                    <div style={{ fontFamily: 'var(--font-ui)', fontSize: 13, color: '#FAF9F7' }}>
-                        Added <strong>47K followers</strong> this week
-                    </div>
-                </div>
-                <button style={{ marginTop: 12, fontFamily: 'var(--font-ui)', fontSize: 12, color: '#A09D9A', background: 'transparent', border: '1px solid rgba(255,255,255,0.12)', padding: '4px 10px', borderRadius: 4, cursor: 'pointer' }}>View Full Digest ↗</button>
-            </div>
-        </div>
-    )
-}
-
-function MemoryScreenshot() {
-    const entries = [
-        { date: 'Jan 15', text: 'First competitor report. 12 platforms indexed.' },
-        { date: 'Feb 03', text: 'Detected shift to UGC-first strategy. Reels up 40%.' },
-        { date: 'Mar 01', text: 'New campaign: #FeelNothing. Community engagement +18%.' },
-    ]
-    return (
-        <div style={{ background: '#0D0C0A', borderRadius: 12, overflow: 'hidden', boxShadow: '0 24px 80px rgba(0,0,0,0.18)' }}>
-            <WindowChrome channel="# marketing-intel" />
-            <div style={{ padding: 16 }}>
-                <div style={{ background: '#1E1C19', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 6, padding: 14 }}>
-                    <div style={{ fontFamily: 'var(--font-ui)', fontSize: 13, fontWeight: 600, color: '#FAF9F7', marginBottom: 12 }}>Lululemon — since Jan 2025</div>
-                    {entries.map(entry => (
-                        <div key={entry.date} style={{ display: 'flex', gap: 12, marginBottom: 8, alignItems: 'flex-start' }}>
-                            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--orange)', flexShrink: 0, width: 40 }}>{entry.date}</span>
-                            <span style={{ fontFamily: 'var(--font-ui)', fontSize: 12, color: '#6B6869', lineHeight: 1.5 }}>{entry.text}</span>
-                        </div>
-                    ))}
-                    <div style={{ display: 'flex', gap: 6, marginTop: 12 }}>
-                        {['Full Timeline ↗', 'Compare Brands'].map(label => (
-                            <button key={label} style={{ fontFamily: 'var(--font-ui)', fontSize: 12, color: '#A09D9A', background: 'transparent', border: '1px solid rgba(255,255,255,0.12)', padding: '4px 10px', borderRadius: 4, cursor: 'pointer' }}>{label}</button>
-                        ))}
-                    </div>
-                </div>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--orange)', width: 32, flexShrink: 0 }}>{w.accuracy}%</span>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: '#6B6B72', width: 60, flexShrink: 0 }}>{w.tasks} tasks</span>
+                </motion.div>
+            ))}
+            <div style={{ marginTop: 16, padding: '12px', background: 'rgba(255,94,44,0.08)', border: '1px solid rgba(255,94,44,0.15)', borderRadius: 6 }}>
+                <div style={{ fontFamily: 'var(--font-ui)', fontSize: 13, color: 'var(--orange)', fontWeight: 600 }}>+30% accuracy in 4 weeks</div>
+                <div style={{ fontFamily: 'var(--font-ui)', fontSize: 12, color: '#6B6B72', marginTop: 2 }}>Agent learned 247 tasks without manual retraining</div>
             </div>
         </div>
     )

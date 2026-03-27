@@ -4,7 +4,7 @@ export default function Footer() {
     const columns = [
         {
             header: "PRODUCT",
-            links: ["Features", "Pricing", "Changelog", "Add to Slack"],
+            links: ["Features", "Pricing", "Changelog", "Documentation"],
         },
         { header: "COMPANY", links: ["About", "Careers", "Blog", "Contact"] },
         { header: "LEGAL", links: ["Privacy", "Terms", "Security"] },
@@ -56,7 +56,7 @@ export default function Footer() {
                                 lineHeight: 1.6,
                             }}
                         >
-                            Built for marketers who refuse to settle.
+                            Built for people who need agents that actually work.
                         </p>
                     </div>
 

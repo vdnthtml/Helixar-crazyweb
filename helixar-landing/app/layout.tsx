@@ -4,9 +4,9 @@ import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Helixar — AI Marketing Agent for Slack",
+  title: "Helixar — The Agent Factory",
   description:
-    "Helixar lives in your Slack. It researches competitors, remembers every client and campaign, and gets smarter every week — without you switching tabs.",
+    "Build, deploy, and manage AI agents that improve themselves. Define what your agent does, deploy it in seconds, and watch it get smarter — continuously, autonomously.",
 };
 
 export default function RootLayout({
