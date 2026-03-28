@@ -1,59 +1,202 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&display=swap');
 
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
-  --bg-base: #F5F2EE;
-  --bg-alt: #EDEBE8;
-  --bg-card: #FAFAF8;
+  --bg-base: #FFFFFF;
+  --bg-alt: #E8E8E8;
+  --bg-card: #FFFFFF;
   --bg-dark: #1A1D21;
 
   --text-primary: #1A1916;
-  --text-body: #6B6B72;
-  --text-muted: #A09D9A;
+  --text-body: #4A4A4F;
+  --text-muted: #6B6B72;
   --text-inverse: #FAF9F7;
-  --text-inverse-body: #6B6B72;
-  --text-inverse-muted: #A09D9A;
+  --text-inverse-body: #A09D9A;
+  --text-inverse-muted: #6B6B72;
 
   --orange: #FF5E2C;
   --orange-hover: #FF7A45;
   --orange-dim: #FFE4D9;
-  --orange-glow: rgba(255, 94, 44, 0.22);
+  --orange-glow: #FF5E2C; /* Solid orange for brutalist */
 
-  --border: #E8E4DF;
-  --border-dark: rgba(255, 255, 255, 0.06);
-  --border-dark-strong: rgba(255, 255, 255, 0.12);
+  --border: #1A1916;
+  --border-dark: rgba(255, 255, 255, 0.15);
+  --border-dark-strong: rgba(255, 255, 255, 0.3);
 
   --font-display: 'Bebas Neue', sans-serif;
   --font-ui: 'Geist', sans-serif;
   --font-mono: 'Geist Mono', monospace;
 
-  --sp-2: 8px;
-  --sp-4: 16px;
-  --sp-6: 24px;
-  --sp-8: 32px;
-  --sp-12: 48px;
-  --sp-16: 64px;
-  --sp-20: 80px;
-  --sp-24: 96px;
-  --sp-30: 120px;
-  --sp-40: 160px;
-
-  --max-width: 1200px;
-  --nav-height: 64px;
-  --content-pad: 48px;
-  --section-pad: 96px;
-
-  --r-sm: 4px;
-  --r-md: 6px;
-  --r-lg: 8px;
-  --r-xl: 12px;
-
+  --max-width: 1400px;
+  --nav-height: 80px;
+  
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-brutal: cubic-bezier(0.77, 0, 0.175, 1);
 
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.08);
-  --shadow-dark-panel: 0 12px 40px rgba(0, 0, 0, 0.2);
-  --shadow-orange: 0 8px 24px rgba(255, 94, 44, 0.30);
+  --shadow-sm: 4px 4px 0 #1A1916;
+  --shadow-md: 8px 8px 0 #1A1916;
+  --shadow-dark-panel: 12px 12px 0 #000000;
+  --shadow-orange: 8px 8px 0 #FF5E2C;
+
+  /* ── shadcn/ui tokens ── */
+  --tw-background: 255 255 255;
+  --tw-foreground: 26 25 22;
+  --tw-card: 255 255 255;
+  --tw-card-foreground: 26 25 22;
+  --tw-popover: 255 255 255;
+  --tw-popover-foreground: 26 25 22;
+  --tw-primary: 15 100% 59%;
+  --tw-primary-foreground: 210 40% 98%;
+  --tw-secondary: 232 232 232;
+  --tw-secondary-foreground: 26 25 22;
+  --tw-muted: 232 232 232;
+  --tw-muted-foreground: 107 107 114;
+  --tw-accent: 232 232 232;
+  --tw-accent-foreground: 26 25 22;
+  --tw-destructive: 0 84.2% 60.2%;
+  --tw-destructive-foreground: 210 40% 98%;
+  --tw-border: 26 25 22;
+  --tw-input: 26 25 22;
+  --tw-ring: 15 100% 59%;
+  --tw-radius: 0rem;
+}
+
+@layer utilities {
+  .vent-pattern {
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.03) 2px,
+      rgba(255, 255, 255, 0.03) 4px
+    );
+  }
+
+  .warning-stripe {
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(255, 94, 44, 0.05) 10px,
+      rgba(255, 94, 44, 0.05) 20px
+    );
+  }
+
+  .heat-shimmer {
+    animation: heat-shimmer 4s infinite ease-in-out;
+  }
+
+  .grain-overlay {
+    position: relative;
+  }
+
+  .grain-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.02;
+    z-index: 10;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  .dark-panel-glow {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dark-panel-glow::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    z-index: 1;
+  }
+
+  .flicker {
+    animation: flicker 0.3s ease-in-out;
+  }
+
+  /* ── Brutalist Utilities ── */
+  .brutalist-border {
+    border: 1px solid var(--border);
+  }
+  
+  .brutalist-border-heavy {
+    border: 2px solid var(--border);
+  }
+
+  .brutalist-shadow {
+    box-shadow: var(--shadow-md);
+  }
+
+  .text-stroke-transparent {
+    color: transparent;
+    -webkit-text-stroke: 2px #1A1916;
+  }
+
+  .text-stroke-transparent-dark {
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(255,255,255,0.2);
+  }
+
+  .corner-screw {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: transparent;
+    position: absolute;
+  }
+  
+  .corner-screw.tl { top: 8px; left: 8px; }
+  .corner-screw.tr { top: 8px; right: 8px; }
+  .corner-screw.bl { bottom: 8px; left: 8px; }
+  .corner-screw.br { bottom: 8px; right: 8px; }
+
+  .corner-bracket-tl {
+    position: absolute; top: -1px; left: -1px; width: 16px; height: 16px;
+    border-top: 2px solid var(--orange); border-left: 2px solid var(--orange); z-index: 10;
+  }
+  .corner-bracket-tr {
+    position: absolute; top: -1px; right: -1px; width: 16px; height: 16px;
+    border-top: 2px solid var(--orange); border-right: 2px solid var(--orange); z-index: 10;
+  }
+  .corner-bracket-bl {
+    position: absolute; bottom: -1px; left: -1px; width: 16px; height: 16px;
+    border-bottom: 2px solid var(--orange); border-left: 2px solid var(--orange); z-index: 10;
+  }
+  .corner-bracket-br {
+    position: absolute; bottom: -1px; right: -1px; width: 16px; height: 16px;
+    border-bottom: 2px solid var(--orange); border-right: 2px solid var(--orange); z-index: 10;
+  }
+}
+
+@keyframes heat-shimmer {
+  0%, 100% {
+    filter: blur(0px);
+    transform: scale(1);
+  }
+  50% {
+    filter: blur(1px);
+    transform: scale(1.005);
+  }
+}
+
+@keyframes flicker {
+  0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% {
+    opacity: 1;
+  }
+  20%, 21.999%, 63%, 63.999%, 65%, 69.999% {
+    opacity: 0.4;
+  }
 }
 
 *,
@@ -191,29 +334,34 @@ button {
 /* ── BUTTONS ── */
 
 .btn-primary {
-  background: var(--orange);
-  color: #fff;
-  height: 56px;
-  padding: 0 28px;
-  font-size: 16px;
+  background: var(--text-primary);
+  color: var(--bg-base);
+  height: 64px;
+  padding: 0 40px;
+  font-size: 18px;
   font-weight: 600;
-  border-radius: var(--r-md);
-  border: none;
+  border-radius: 0;
+  border: 1px solid var(--border);
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   transition: all 150ms var(--ease);
   white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-family: var(--font-mono);
 }
 
 .btn-primary:hover {
-  background: var(--orange-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-orange);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 #1A1916;
 }
 
 .btn-primary:active {
-  transform: scale(0.97);
+  transform: translate(6px, 6px);
 }
 
 .btn-secondary {
@@ -262,9 +410,11 @@ button {
 /* ── DARK PANEL ── */
 .dark-panel {
   background: var(--bg-dark);
-  border-radius: 12px;
+  border-radius: 0;
+  border: 1px solid var(--border-dark-strong);
   box-shadow: var(--shadow-dark-panel);
   overflow: hidden;
+  position: relative;
 }
 
 /* ── SECTION HEADLINE (display font) ── */

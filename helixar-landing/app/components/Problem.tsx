@@ -1,157 +1,108 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import FadeUp from './FadeUp'
+import { GrainOverlay } from '@/components/ui/GrainOverlay'
 
-const quotes = [
-    {
-        text: 'AI agents fail for one reason more than any other. Not the model. Not the prompt. It\u2019s bad memory architecture. Memory is the first 50%.',
-        attribution: '@aneeshs90, Mar 2026',
-    },
-    {
-        text: 'Your AI has been quietly forgetting everything you told it. This is called context rot. 60% of facts permanently lost after single compression pass.',
-        attribution: '@rryssf_, Mar 2026',
-    },
-    {
-        text: 'Most AI agents have amnesia. Every session starts from zero.',
-        attribution: '@clwdbot, Mar 2026',
-    },
-]
+const ease: [number, number, number, number] = [0.16, 1, 0.3, 1]
 
 export default function Problem() {
+    const errorLogs = [
+        "FATAL: CONTEXT_WINDOW_EXCEEDED. FORGETTING_USER_IDENTITY...",
+        "WARNING: DAILY_PROMPT_INJECTION_REQUIRED. MANUAL_LABOR_DETECTED.",
+        "ERROR: AGENT_MANAGEMENT_OVERHEAD > TASK_COMPLETION_RATE."
+    ]
+
     return (
-        <section
-            id="problem"
-            style={{
-                background: '#EDEBE8',
-                padding: '120px 0',
-                position: 'relative',
+        <section 
+            style={{ 
+                background: 'var(--bg-dark)', 
+                position: 'relative', 
                 overflow: 'hidden',
+                padding: '160px 24px',
+                borderTop: '2px solid var(--border)',
+                borderBottom: '2px solid var(--border)'
             }}
         >
-            <div
-                style={{
-                    maxWidth: 'var(--max-width)',
-                    margin: '0 auto',
-                    padding: '0 clamp(20px, 5vw, 48px)',
-                }}
-            >
-                {/* Ticket */}
-                <FadeUp delay={0}>
-                    <div className="ticket-label">THE PROBLEM</div>
-                </FadeUp>
+            <GrainOverlay opacity={0.05} />
+            
+            {/* Warning Tape Top */}
+            <div style={{
+                position: 'absolute', top: 0, left: 0, right: 0, height: 8,
+                background: 'repeating-linear-gradient(45deg, var(--orange), var(--orange) 10px, #000 10px, #000 20px)'
+            }} />
 
-                {/* Headline */}
-                <FadeUp delay={0.08}>
-                    <div
-                        className="section-headline"
-                        style={{ marginTop: 16 }}
-                    >
-                        <div>
-                            AGENTS THAT{' '}
-                            <span className="stamp">FORGET</span>
-                        </div>
-                        <div>ARE NOT AGENTS.</div>
-                    </div>
-                </FadeUp>
-
-                {/* Subhead */}
-                <FadeUp delay={0.16}>
-                    <p
-                        style={{
-                            marginTop: 24,
-                            fontFamily: 'var(--font-ui)',
-                            fontSize: 18,
-                            fontWeight: 400,
-                            color: '#6B6B72',
-                            maxWidth: 640,
-                            lineHeight: 1.65,
-                        }}
-                    >
-                        Every tool on the market starts each run from zero. No
-                        memory of what worked. No memory of failed attempts.
-                        They&rsquo;re expensive scripts pretending to be workers
-                        — and you&rsquo;re the one pretending to believe it.
-                    </p>
-                </FadeUp>
-
-                {/* Quote cards */}
-                <div
-                    style={{
-                        marginTop: 64,
-                        display: 'grid',
-                        gridTemplateColumns:
-                            'repeat(auto-fit, minmax(280px, 1fr))',
-                        gap: 24,
-                    }}
+            <div style={{
+                position: 'relative', zIndex: 1,
+                maxWidth: '1000px', margin: '0 auto',
+            }}>
+                <motion.div
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, ease }}
+                    style={{ marginBottom: 24, display: 'inline-flex' }}
                 >
-                    {quotes.map((q, i) => (
-                        <FadeUp key={q.attribution} delay={i * 0.1}>
-                            <motion.div
-                                initial={{ opacity: 0 }}
-                                whileInView={{ opacity: 1 }}
-                                viewport={{ once: true }}
-                                transition={{
-                                    duration: 0.5,
-                                    delay: 0.3 + i * 0.1,
-                                    ease: [0.16, 1, 0.3, 1],
-                                }}
-                                style={{
-                                    background: '#FAFAF8',
-                                    border: '1px solid #E8E4DF',
-                                    borderRadius: 8,
-                                    padding: 40,
-                                    height: '100%',
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                }}
-                            >
-                                <p
-                                    style={{
-                                        fontFamily: 'var(--font-ui)',
-                                        fontWeight: 400,
-                                        fontStyle: 'italic',
-                                        fontSize: 18,
-                                        color: '#6B6B72',
-                                        lineHeight: 1.65,
-                                        flex: 1,
-                                    }}
-                                >
-                                    &ldquo;{q.text}&rdquo;
-                                </p>
-                                <div
-                                    style={{
-                                        marginTop: 24,
-                                        fontFamily: 'var(--font-mono)',
-                                        fontSize: 12,
-                                        color: 'var(--orange)',
-                                        letterSpacing: '0.04em',
-                                    }}
-                                >
-                                    — {q.attribution}
-                                </div>
-                            </motion.div>
-                        </FadeUp>
+                    <div style={{
+                        background: 'var(--orange)', color: '#000', fontFamily: 'var(--font-mono)',
+                        padding: '4px 12px', fontSize: 12, fontWeight: 700, letterSpacing: '0.1em'
+                    }}>
+                        [SYS_ERR] MEMORY_LEAK_DETECTED
+                    </div>
+                </motion.div>
+
+                <h2 style={{
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: 'clamp(32px, 6vw, 64px)',
+                    lineHeight: 0.9,
+                    letterSpacing: '-0.02em',
+                    color: '#fff',
+                    marginBottom: 80,
+                    textTransform: 'uppercase'
+                }}>
+                    <motion.div
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.8, ease, delay: 0.1 }}
+                    >
+                        THE CHATBOT ILLUSION IS <br/>
+                        <span style={{ color: 'var(--orange)' }}>BREAKING DOWN.</span>
+                    </motion.div>
+                </h2>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                    {errorLogs.map((log, index) => (
+                        <motion.div
+                            key={index}
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.5, delay: index * 0.1 }}
+                            whileHover={{ scale: 1.01, x: 10 }}
+                            style={{
+                                display: 'flex',
+                                fontFamily: 'var(--font-mono)',
+                                color: 'var(--orange)',
+                                fontSize: 'clamp(14px, 2vw, 18px)',
+                                backgroundColor: 'rgba(255, 94, 44, 0.05)',
+                                border: '1px solid rgba(255, 94, 44, 0.2)',
+                                borderLeft: '4px solid var(--orange)',
+                                padding: '24px',
+                                boxShadow: 'inset 0 0 20px rgba(0,0,0,0.5)'
+                            }}
+                        >
+                            {/* Line Number */}
+                            <div style={{ width: 40, color: 'rgba(255, 94, 44, 0.4)', userSelect: 'none' }}>
+                                {(index + 104).toString()}
+                            </div>
+                            
+                            {/* Glitch Text */}
+                            <div style={{ flex: 1 }} className="glitch-text" data-text={log}>
+                                {log}
+                            </div>
+                        </motion.div>
                     ))}
                 </div>
-
-                {/* Closing statement */}
-                <FadeUp delay={0.3}>
-                    <p
-                        style={{
-                            marginTop: 64,
-                            fontFamily: 'var(--font-ui)',
-                            fontSize: 32,
-                            fontWeight: 700,
-                            color: '#1A1916',
-                            textAlign: 'center',
-                            lineHeight: 1.3,
-                        }}
-                    >
-                        You&rsquo;re not running agents. You&rsquo;re running
-                        Groundhog Day.
-                    </p>
-                </FadeUp>
             </div>
         </section>
     )

@@ -1,147 +1,145 @@
 'use client'
 
+import { motion } from 'framer-motion'
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import FadeUp from './FadeUp'
-
-const plans = [
-    {
-        name: 'Starter', desc: 'For individuals and small teams.', yearly: '29', monthly: '39',
-        features: ['3 active agents', '1,000 tasks/month', 'Basic memory', 'Community support'],
-        cta: 'Sign in with Google →', ctaClass: 'btn-secondary', featured: false
-    },
-    {
-        name: 'Pro', desc: 'For teams shipping agents at scale.', yearly: '79', monthly: '99',
-        features: ['Unlimited agents', '50,000 tasks/month', 'Full memory & learning', 'Priority support', 'Custom integrations'],
-        cta: 'Sign in with Google →', ctaClass: 'btn-primary', featured: true
-    },
-    {
-        name: 'Enterprise', desc: 'Forward-deployed setup for large orgs.', yearly: null, monthly: null,
-        features: ['Unlimited everything', 'Dedicated infrastructure', 'Custom model training', 'SLA guarantees', 'SOC 2 compliant'],
-        cta: 'Talk to us', ctaClass: 'btn-secondary', featured: false
-    },
-]
 
 export default function Pricing() {
-    const [yearly, setYearly] = useState(true)
-
-    const trustBadges = ['NO CREDIT CARD', 'CANCEL ANYTIME', 'GDPR COMPLIANT', 'SOC 2 READY']
+    const [annual, setAnnual] = useState(false)
 
     return (
-        <section id="pricing" style={{ background: 'var(--bg-base)' }}>
+        <section 
+            id="pricing"
+            style={{ 
+                background: 'var(--bg-alt)', 
+                position: 'relative', 
+                padding: '160px 24px',
+            }}
+        >
             <div style={{
+                position: 'relative', zIndex: 1,
                 maxWidth: 'var(--max-width)', margin: '0 auto',
-                paddingTop: 'clamp(64px, 8vw, 96px)', paddingBottom: 'clamp(64px, 8vw, 96px)',
-                paddingLeft: 'clamp(20px, 5vw, 48px)', paddingRight: 'clamp(20px, 5vw, 48px)',
             }}>
-                <FadeUp delay={0}>
-                    <div className="ticket-label">PRICING</div>
-                </FadeUp>
-
-                <FadeUp delay={0.08}>
-                    <div className="section-headline" style={{ marginTop: 16 }}>
-                        SIMPLE. <span className="stamp">PRICING.</span>
+                <div style={{ textAlign: 'center', marginBottom: 80 }}>
+                    <div className="ticket-label brutalist-border" style={{ marginBottom: 24, background: '#fff' }}>
+                        [SYS.04] LICENSING & DEPLOYMENT
                     </div>
-                </FadeUp>
-
-                <FadeUp delay={0.16}>
-                    <div style={{
-                        marginTop: 28, display: 'inline-flex',
-                        border: '1px solid var(--border)', borderRadius: 6, overflow: 'hidden',
+                    
+                    <h2 style={{
+                        fontFamily: 'var(--font-display)',
+                        fontSize: 'clamp(64px, 10vw, 120px)',
+                        lineHeight: 0.85,
+                        letterSpacing: '-0.02em',
+                        color: 'var(--text-primary)',
+                        textTransform: 'uppercase',
                     }}>
-                        {[{ label: 'Monthly', val: false }, { label: yearly ? 'Yearly  SAVE 28%' : 'Yearly', val: true }].map(opt => (
-                            <button key={String(opt.val)} onClick={() => setYearly(opt.val)} style={{
-                                padding: '8px 20px', fontSize: 14, fontWeight: 500, border: 'none',
-                                background: yearly === opt.val ? 'var(--orange)' : 'transparent',
-                                color: yearly === opt.val ? '#fff' : 'var(--text-body)',
-                                transition: 'all 150ms ease', cursor: 'pointer',
-                            }}>{opt.label}</button>
-                        ))}
-                    </div>
-                </FadeUp>
-
-                <div style={{ marginTop: 48, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 24 }}>
-                    {plans.map((plan, index) => (
-                        <FadeUp key={plan.name} delay={index * 0.08}>
-                            <div style={{
-                                background: 'var(--bg-card)',
-                                border: '1px solid var(--border)',
-                                ...(plan.featured ? { borderTop: '3px solid var(--orange)', boxShadow: 'var(--shadow-md)' } : {}),
-                                borderRadius: 8, padding: 40,
-                                display: 'flex', flexDirection: 'column', height: '100%',
-                            }}>
-                                {plan.featured && <div className="ticket-label" style={{ alignSelf: 'flex-start', marginBottom: 20 }}>MOST POPULAR</div>}
-
-                                <div style={{ fontFamily: 'var(--font-ui)', fontSize: 20, fontWeight: 700, color: 'var(--text-primary)' }}>{plan.name}</div>
-                                <div style={{ fontFamily: 'var(--font-ui)', fontSize: 14, color: 'var(--text-muted)', marginTop: 4 }}>{plan.desc}</div>
-
-                                <div style={{ display: 'flex', alignItems: 'baseline', gap: 4, marginTop: 24, minHeight: 58 }}>
-                                    {plan.yearly !== null ? (
-                                        <>
-                                            <AnimatePresence mode="wait">
-                                                <motion.span
-                                                    key={yearly ? 'yearly' : 'monthly'}
-                                                    initial={{ opacity: 0, y: -10 }}
-                                                    animate={{ opacity: 1, y: 0 }}
-                                                    exit={{ opacity: 0, y: 10 }}
-                                                    transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                                                    style={{ fontFamily: 'var(--font-mono)', fontSize: 48, fontWeight: 700, color: 'var(--text-primary)' }}
-                                                >
-                                                    ${yearly ? plan.yearly : plan.monthly}
-                                                </motion.span>
-                                            </AnimatePresence>
-                                            <span style={{ fontFamily: 'var(--font-ui)', fontSize: 16, color: 'var(--text-muted)' }}>/mo</span>
-                                        </>
-                                    ) : (
-                                        <span style={{ fontFamily: 'var(--font-ui)', fontSize: 40, fontWeight: 700, color: 'var(--text-primary)' }}>Custom</span>
-                                    )}
-                                </div>
-
-                                {plan.yearly !== null && (
-                                    <div style={{ fontFamily: 'var(--font-ui)', fontSize: 13, color: 'var(--text-muted)', marginTop: 4 }}>
-                                        {yearly ? 'billed annually' : 'billed monthly'}
-                                    </div>
-                                )}
-
-                                {/* Feature list with orange dots */}
-                                <div style={{ marginTop: 24, display: 'flex', flexDirection: 'column', gap: 10 }}>
-                                    {plan.features.map(feature => (
-                                        <div key={feature} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                                            <div style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--orange)', flexShrink: 0 }} />
-                                            <span style={{ fontFamily: 'var(--font-ui)', fontSize: 15, color: 'var(--text-body)', lineHeight: 1.4 }}>{feature}</span>
-                                        </div>
-                                    ))}
-                                </div>
-
-                                <div style={{ marginTop: 'auto', paddingTop: 32 }}>
-                                    <a href={plan.name === 'Enterprise' ? 'mailto:hello@helixar.com' : '/signup'} style={{ textDecoration: 'none' }}>
-                                        <button className={plan.ctaClass} style={{ width: '100%', justifyContent: 'center' }}>{plan.cta}</button>
-                                    </a>
-                                </div>
+                        FACTORY <span className="text-stroke-transparent">ACCESS</span> TIERS
+                    </h2>
+                    
+                    {/* Industrial Toggle Switch */}
+                    <div style={{ display: 'flex', justifyContent: 'center', marginTop: 64 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 24, padding: 16, border: '2px solid var(--border)', background: 'var(--bg-base)', boxShadow: '8px 8px 0 var(--border)' }}>
+                            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 14, color: !annual ? 'var(--orange)' : 'var(--text-muted)' }}>MONTHLY_BILLING</span>
+                            <div 
+                                onClick={() => setAnnual(!annual)}
+                                style={{
+                                    width: 80, height: 40, border: '2px solid var(--border)',
+                                    background: 'var(--border)', position: 'relative',
+                                    cursor: 'pointer', display: 'flex', alignItems: 'center', padding: 4
+                                }}
+                            >
+                                <motion.div
+                                    animate={{ x: annual ? 40 : 0 }}
+                                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                                    style={{ width: 28, height: 28, background: 'var(--orange)', border: '2px solid #000' }}
+                                />
                             </div>
-                        </FadeUp>
-                    ))}
-                </div>
-
-                <FadeUp delay={0.3}>
-                    <div style={{ marginTop: 40, textAlign: 'center' }}>
-                        <p style={{ fontFamily: 'var(--font-ui)', fontSize: 14, color: 'var(--text-muted)' }}>
-                            No contracts. Cancel anytime. 14-day free trial on all plans.
-                        </p>
-                        <div style={{ marginTop: 16, display: 'flex', gap: 24, justifyContent: 'center', flexWrap: 'wrap' }}>
-                            {trustBadges.map(t => (
-                                <span key={t} style={{
-                                    fontFamily: 'var(--font-mono)', fontSize: 10, textTransform: 'uppercase',
-                                    letterSpacing: '0.1em', color: 'var(--text-muted)',
-                                    display: 'flex', alignItems: 'center', gap: 6,
-                                }}>
-                                    <div style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--orange)' }} />
-                                    {t}
-                                </span>
-                            ))}
+                            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 14, color: annual ? 'var(--orange)' : 'var(--text-muted)' }}>ANNUAL_BILLING</span>
                         </div>
                     </div>
-                </FadeUp>
+                </div>
+
+                <div style={{ 
+                    display: 'grid', 
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', 
+                    gap: 32,
+                    marginTop: 80,
+                    alignItems: 'end'
+                }}>
+                    
+                    {/* HOBBY TIER */}
+                    <motion.div
+                        whileHover={{ y: -8 }}
+                        style={{
+                            background: 'var(--bg-base)',
+                            border: '2px solid var(--border)',
+                            padding: 40,
+                            boxShadow: '12px 12px 0 var(--border)',
+                            position: 'relative'
+                        }}
+                    >
+                        <div className="corner-bracket-tl" />
+                        <div className="corner-bracket-tr" />
+                        
+                        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 14, color: 'var(--text-muted)', marginBottom: 8 }}>TIER_01</div>
+                        <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 48, lineHeight: 1, marginBottom: 24 }}>PROTOTYPE</h3>
+                        
+                        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 48, fontWeight: 700, marginBottom: 40, borderBottom: '2px solid var(--border)', paddingBottom: 24 }}>
+                            {annual ? '$0' : '$0'}<span style={{ fontSize: 14, color: 'var(--text-muted)' }}>/mo</span>
+                        </div>
+
+                        <ul style={{ listStyle: 'none', margin: 0, padding: 0, fontFamily: 'var(--font-mono)', fontSize: 14, color: 'var(--text-body)', display: 'flex', flexDirection: 'column', gap: 16 }}>
+                            <li style={{ display: 'flex', gap: 12 }}><span style={{ color: 'var(--orange)' }}>{'>'}</span> 1 Persistent Agent</li>
+                            <li style={{ display: 'flex', gap: 12 }}><span style={{ color: 'var(--orange)' }}>{'>'}</span> Daily Execution Crons</li>
+                            <li style={{ display: 'flex', gap: 12 }}><span style={{ color: 'var(--orange)' }}>{'>'}</span> Bring Your Own LLM Key</li>
+                            <li style={{ display: 'flex', gap: 12, opacity: 0.5 }}><span style={{ color: 'var(--text-muted)' }}>{'>'}</span> No Team Access</li>
+                        </ul>
+
+                        <button className="btn-primary" style={{ width: '100%', marginTop: 64, justifyContent: 'center' }}>
+                            BOOT PROTOTYPE
+                        </button>
+                    </motion.div>
+
+                    {/* PRO TIER */}
+                    <motion.div
+                        whileHover={{ y: -8 }}
+                        style={{
+                            background: 'var(--bg-dark)',
+                            border: '2px solid var(--border-dark-strong)',
+                            padding: '64px 40px 40px',
+                            boxShadow: '12px 12px 0 #000',
+                            position: 'relative',
+                            color: '#fff',
+                            marginTop: -40
+                        }}
+                    >
+                        <div className="vent-pattern" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 40, opacity: 0.1 }} />
+                        
+                        {/* Orange Warning Tape Left */}
+                        <div style={{ position: 'absolute', top: 0, left: -2, bottom: 0, width: 4, background: 'var(--orange)' }} />
+
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+                            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 14, color: 'var(--orange)' }}>TIER_02</div>
+                            <div className="flicker" style={{ width: 12, height: 12, background: 'var(--orange)', borderRadius: '50%' }} />
+                        </div>
+                        <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 64, lineHeight: 1, marginBottom: 24, letterSpacing: '0.05em' }}>PRODUCTION</h3>
+                        
+                        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 64, fontWeight: 700, marginBottom: 40, borderBottom: '2px solid var(--border-dark-strong)', paddingBottom: 24 }}>
+                            {annual ? '$39' : '$49'}<span style={{ fontSize: 14, color: 'rgba(255,255,255,0.4)' }}>/mo</span>
+                        </div>
+
+                        <ul style={{ listStyle: 'none', margin: 0, padding: 0, fontFamily: 'var(--font-mono)', fontSize: 15, color: 'rgba(255,255,255,0.8)', display: 'flex', flexDirection: 'column', gap: 16 }}>
+                            <li style={{ display: 'flex', gap: 12 }}><span style={{ color: 'var(--orange)' }}>[✓]</span> Unlimited Agents</li>
+                            <li style={{ display: 'flex', gap: 12 }}><span style={{ color: 'var(--orange)' }}>[✓]</span> Sub-second Sync Ledger</li>
+                            <li style={{ display: 'flex', gap: 12 }}><span style={{ color: 'var(--orange)' }}>[✓]</span> Hosted Claude/GPT-4o Ops</li>
+                            <li style={{ display: 'flex', gap: 12 }}><span style={{ color: 'var(--orange)' }}>[✓]</span> Slack/WhatsApp Injectors</li>
+                        </ul>
+
+                        <button className="btn-primary" style={{ width: '100%', marginTop: 64, justifyContent: 'center', background: 'var(--orange)', color: '#000', border: 'none', boxShadow: 'none' }}>
+                            UPGRADE FACTORY
+                        </button>
+                    </motion.div>
+
+                </div>
             </div>
         </section>
     )

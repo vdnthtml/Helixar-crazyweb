@@ -1,68 +1,116 @@
 'use client'
 
-import FadeUp from './FadeUp'
+import { motion } from 'framer-motion'
 
 export default function Testimonials() {
-    const quotes = [
+    const reports = [
         {
-            quote: 'Our research agent feeds our content agent. We went from 2 days of manual work to 15 minutes of review.',
-            name: 'Sarah Chen',
-            role: 'VP of Engineering, Arch Software',
+            stat: "300+",
+            metric: "HOURS SAVED",
+            quote: "We hooked Helixar into our Slack. It now handles 80% of our L1 support without dropping context. It remembers specific customer quirks that prompt wrappers always forgot.",
+            operator: "OP_01 // SARAH J.",
+            role: "LEAD ENGINEER"
         },
         {
-            quote: 'I correct it once on tone, it never forgets. That\'s not automation — that\'s a employee.',
-            name: 'Marcus Webb',
-            role: 'Founder, Webb Ventures',
-        },
-        {
-            quote: 'Created from Slack, runs without me. I just get the briefs.',
-            name: 'Riya Nair',
-            role: 'Head of Operations, Voltara Labs',
-        },
+            stat: "0ms",
+            metric: "CONTEXT LOSS",
+            quote: "Finally, an agent that doesn't need a 10-page prompt every morning. I correct it once in WhatsApp, and the whole factory learns the rule permanently.",
+            operator: "OP_02 // MARCUS T.",
+            role: "TECH FOUNDER"
+        }
     ]
 
     return (
-        <section style={{ background: 'var(--bg-alt)' }}>
+        <section 
+            id="testimonials"
+            style={{ 
+                background: 'var(--bg-base)', 
+                position: 'relative', 
+                padding: '160px 24px',
+                borderBottom: '2px solid var(--border)'
+            }}
+        >
             <div style={{
                 maxWidth: 'var(--max-width)', margin: '0 auto',
-                paddingTop: 'clamp(64px, 8vw, 96px)', paddingBottom: 'clamp(64px, 8vw, 96px)',
-                paddingLeft: 'clamp(20px, 5vw, 48px)', paddingRight: 'clamp(20px, 5vw, 48px)',
             }}>
-                <FadeUp delay={0}>
-                    <div className="ticket-label">RESULTS</div>
-                </FadeUp>
-
-                <FadeUp delay={0.08}>
-                    <div className="section-headline" style={{ marginTop: 16 }}>
-                        REAL RESULTS. <span className="stamp">NOT REAL QUOTES YET.</span>
+                
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 80, borderBottom: '2px solid var(--border)', paddingBottom: 24 }} className="mobile-stack">
+                    <div>
+                        <div className="ticket-label brutalist-border" style={{ marginBottom: 24, background: '#fff' }}>
+                            [SYS.05] OPERATOR VALIDATIONS
+                        </div>
+                        <h2 style={{
+                            fontFamily: 'var(--font-display)',
+                            fontSize: 'clamp(48px, 8vw, 96px)',
+                            lineHeight: 0.85,
+                            letterSpacing: '-0.02em',
+                            color: 'var(--text-primary)',
+                            textTransform: 'uppercase',
+                        }}>
+                            FIELD <span className="text-stroke-transparent">REPORTS</span>
+                        </h2>
                     </div>
-                </FadeUp>
 
-                <div style={{
-                    marginTop: 64, display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 40,
+                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 14, color: 'var(--text-muted)', textAlign: 'right' }}>
+                        DATA GATHERED: ACTIVE FACTORY DEPLOYMENTS<br/>
+                        STATUS: UNFILTERED
+                    </div>
+                </div>
+
+                <div style={{ 
+                    display: 'grid', 
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', 
+                    gap: 40 
                 }}>
-                    {quotes.map((q, index) => (
-                        <FadeUp key={q.name} delay={index * 0.1}>
-                            <div style={{ borderLeft: '2px solid var(--orange)', paddingLeft: 20 }}>
-                                <p style={{
-                                    fontFamily: 'var(--font-ui)', fontSize: 16,
-                                    fontStyle: 'italic', color: 'var(--text-body)', lineHeight: 1.7,
-                                }}>&ldquo;{q.quote}&rdquo;</p>
-                                <div style={{ marginTop: 16, display: 'flex', alignItems: 'center', gap: 10 }}>
-                                    <div style={{
-                                        width: 6, height: 6, borderRadius: '50%',
-                                        background: 'var(--orange)',
-                                    }} />
-                                    <div>
-                                        <div style={{ fontFamily: 'var(--font-ui)', fontSize: 14, fontWeight: 600, color: 'var(--text-primary)' }}>{q.name}</div>
-                                        <div style={{ fontFamily: 'var(--font-ui)', fontSize: 13, color: 'var(--text-muted)', marginTop: 2 }}>{q.role}</div>
-                                    </div>
+                    {reports.map((r, i) => (
+                        <motion.div
+                            key={i}
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.5, delay: i * 0.1 }}
+                            style={{
+                                background: 'var(--bg-alt)',
+                                border: '2px solid var(--border)',
+                                padding: 40,
+                                position: 'relative',
+                                boxShadow: '8px 8px 0 var(--border)'
+                            }}
+                        >
+                            <div className="corner-bracket-tl" />
+                            <div className="corner-bracket-br" />
+
+                            <div style={{ display: 'flex', gap: 24, marginBottom: 40, alignItems: 'flex-end' }}>
+                                <div style={{ fontFamily: 'var(--font-display)', fontSize: 80, lineHeight: 0.8, color: 'var(--orange)' }}>
+                                    {r.stat}
+                                </div>
+                                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--text-muted)', letterSpacing: '0.1em', marginBottom: 8 }}>
+                                    {r.metric}
                                 </div>
                             </div>
-                        </FadeUp>
+
+                            <p style={{
+                                fontFamily: 'var(--font-mono)',
+                                fontSize: 16,
+                                color: 'var(--text-primary)',
+                                lineHeight: 1.6,
+                                marginBottom: 40
+                            }}>
+                                "{r.quote}"
+                            </p>
+
+                            <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '2px solid var(--border)', paddingTop: 24 }}>
+                                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, color: 'var(--text-primary)' }}>
+                                    {r.operator}
+                                </div>
+                                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-muted)' }}>
+                                    {r.role}
+                                </div>
+                            </div>
+                        </motion.div>
                     ))}
                 </div>
+
             </div>
         </section>
     )

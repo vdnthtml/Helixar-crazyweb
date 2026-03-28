@@ -1,224 +1,100 @@
 'use client'
 
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { useRef } from 'react'
-import FadeUp from './FadeUp'
+import { motion } from 'framer-motion'
 
 export default function Remotes() {
-    const sectionRef = useRef<HTMLElement>(null)
-    const { scrollYProgress } = useScroll({
-        target: sectionRef,
-        offset: ['start end', 'end end'],
-    })
-    // SVG line draw
-    const pathLength = useTransform(scrollYProgress, [0.3, 0.7], [0, 1])
-
     return (
-        <section
-            ref={sectionRef}
+        <section 
             id="remotes"
-            style={{
-                background: '#EDEBE8',
-                padding: '120px 0',
-                position: 'relative',
-                overflow: 'hidden',
+            style={{ 
+                background: 'var(--bg-dark)', 
+                position: 'relative', 
+                padding: '160px 24px',
+                borderTop: '2px solid var(--border)',
+                borderBottom: '2px solid var(--border)',
+                overflow: 'hidden'
             }}
         >
-            <div
-                style={{
-                    maxWidth: 'var(--max-width)',
-                    margin: '0 auto',
-                    padding: '0 clamp(20px, 5vw, 48px)',
-                }}
-            >
-                {/* Ticket */}
-                <FadeUp delay={0}>
-                    <div className="ticket-label">
-                        ONE FACTORY. ANY REMOTE.
+            {/* Massive BG Typography */}
+            <div style={{
+                position: 'absolute',
+                top: '50%',
+                left: '50%',
+                transform: 'translate(-50%, -50%)',
+                fontFamily: 'var(--font-display)',
+                fontSize: '40vw',
+                lineHeight: 0.8,
+                color: 'transparent',
+                WebkitTextStroke: '2px rgba(255,255,255,0.02)',
+                pointerEvents: 'none',
+                userSelect: 'none',
+                whiteSpace: 'nowrap',
+                zIndex: 0,
+            }}>
+                DISTRIBUTED
+            </div>
+
+            <div style={{
+                position: 'relative', zIndex: 1,
+                maxWidth: 'var(--max-width)', margin: '0 auto',
+            }}>
+                
+                <div style={{ display: 'grid', gridTemplateColumns: 'minmax(300px, 1fr) 2fr', gap: 80, alignItems: 'end' }} className="mobile-stack">
+                    <div>
+                         <h2 style={{
+                            fontFamily: 'var(--font-display)',
+                            fontSize: 'clamp(56px, 10vw, 120px)',
+                            lineHeight: 0.85,
+                            letterSpacing: '-0.02em',
+                            color: '#fff',
+                            textTransform: 'uppercase',
+                        }}>
+                            AGENTS LIVING <br/>
+                            IN <span style={{ color: 'var(--orange)' }}>YOUR APPS</span>
+                        </h2>
                     </div>
-                </FadeUp>
-
-                {/* Headline */}
-                <FadeUp delay={0.08}>
-                    <div
-                        className="section-headline"
-                        style={{ marginTop: 16 }}
-                    >
-                        <div>CREATE FROM</div>
-                        <div>ANYWHERE.</div>
-                    </div>
-                </FadeUp>
-
-                {/* Subhead */}
-                <FadeUp delay={0.16}>
-                    <p
-                        style={{
-                            marginTop: 24,
-                            fontFamily: 'var(--font-ui)',
-                            fontSize: 18,
-                            fontWeight: 400,
-                            color: '#6B6B72',
-                            maxWidth: 560,
-                            lineHeight: 1.65,
-                        }}
-                    >
-                        Claude, Slack, WhatsApp, or our dashboard. The agent
-                        lives on Helixar regardless. The chatbot is just a door.
-                    </p>
-                </FadeUp>
-
-                {/* Two-column layout */}
-                <div
-                    style={{
-                        marginTop: 64,
-                        display: 'grid',
-                        gridTemplateColumns: '1fr 1fr',
-                        gap: 48,
-                        alignItems: 'start',
-                    }}
-                    className="mobile-stack"
-                >
-                    {/* LEFT — 4 dark panels */}
-                    <div
-                        style={{
-                            display: 'flex',
-                            flexDirection: 'column',
-                            gap: 16,
-                        }}
-                    >
-                        <FadeUp delay={0}>
-                            <ChatPanel
-                                label="CLAUDE.AI"
-                                userMsg="Create agent: monitor Jasper's pricing daily, alert me on changes"
-                                response='Agent "Jasper Watch" created. First run: 60 seconds.'
-                            />
-                        </FadeUp>
-                        <FadeUp delay={0.1}>
-                            <ChatPanel
-                                label="SLACK"
-                                userMsg="@helixar new agent: summarize top 5 HN AI posts every Friday"
-                                response='Agent "HN Weekly" live. First summary arriving Friday.'
-                            />
-                        </FadeUp>
-                        <FadeUp delay={0.2}>
-                            <ChatPanel
-                                label="WHATSAPP"
-                                userMsg="Agent that tracks fintech regulation changes in India"
-                                response="Created. Monitoring 14 sources. Updates push here."
-                            />
-                        </FadeUp>
-                        <FadeUp delay={0.3}>
-                            <DashboardPanel />
-                        </FadeUp>
-                    </div>
-
-                    {/* RIGHT — Sticky statement */}
-                    <div
-                        style={{
-                            position: 'sticky',
-                            top: 120,
-                            alignSelf: 'start',
-                        }}
-                    >
-                        <h3
-                            style={{
-                                fontFamily: 'var(--font-ui)',
-                                fontSize: 40,
-                                fontWeight: 700,
-                                color: '#1A1916',
-                                lineHeight: 1.15,
-                            }}
-                        >
-                            If Claude disappears tomorrow, your agents still
-                            run.
-                        </h3>
-                        <p
-                            style={{
-                                marginTop: 24,
-                                fontFamily: 'var(--font-ui)',
-                                fontSize: 18,
-                                fontWeight: 400,
-                                color: '#6B6B72',
-                                lineHeight: 1.65,
-                            }}
-                        >
-                            Helixar is the factory. Every chatbot is just a
-                            remote control. Your agents are independent,
-                            persistent, and survive any single point of failure.
+                    
+                    <div style={{ borderLeft: '4px solid var(--orange)', paddingLeft: 24, marginBottom: 16 }}>
+                        <p style={{
+                            fontFamily: 'var(--font-mono)',
+                            fontSize: 16,
+                            color: 'rgba(255,255,255,0.6)',
+                            maxWidth: 480,
+                            lineHeight: 1.6,
+                        }}>
+                            [ DEPLOY TARGETS IDENTIFIED ]<br/>
+                            No isolated dashboards. Our agents run directly in Slack, WhatsApp, and SMS, injecting data where you already work.
                         </p>
+                    </div>
+                </div>
 
-                        {/* Connection diagram */}
-                        <div style={{ marginTop: 48 }}>
-                            <svg
-                                width="320"
-                                height="180"
-                                viewBox="0 0 320 180"
-                                fill="none"
-                                style={{ maxWidth: '100%' }}
-                            >
-                                {/* Thick HELIXAR block */}
-                                <rect
-                                    x="120"
-                                    y="60"
-                                    width="180"
-                                    height="60"
-                                    rx="6"
-                                    fill="#1A1D21"
-                                />
-                                <text
-                                    x="210"
-                                    y="96"
-                                    textAnchor="middle"
-                                    fontFamily="var(--font-mono)"
-                                    fontSize="12"
-                                    fill="#fff"
-                                    letterSpacing="0.1em"
-                                >
-                                    HELIXAR
-                                </text>
+                {/* Expose Server Network */}
+                <div style={{
+                    marginTop: 120,
+                    minHeight: 500,
+                    border: '1px solid var(--border-dark-strong)',
+                    position: 'relative',
+                    background: 'rgba(0,0,0,0.5)',
+                    padding: 80
+                }}>
+                    <div className="vent-pattern" style={{ position: 'absolute', inset: 0, opacity: 0.05, zIndex: 0 }} />
 
-                                {/* Client labels */}
-                                {[
-                                    { label: 'Claude', y: 30 },
-                                    { label: 'Slack', y: 90 },
-                                    { label: 'WhatsApp', y: 150 },
-                                ].map((c) => (
-                                    <g key={c.label}>
-                                        <text
-                                            x="10"
-                                            y={c.y + 4}
-                                            fontFamily="var(--font-mono)"
-                                            fontSize="11"
-                                            fill="#999690"
-                                        >
-                                            {c.label}
-                                        </text>
-                                        <motion.line
-                                            x1="80"
-                                            y1={c.y}
-                                            x2="120"
-                                            y2="90"
-                                            stroke="#FF5E2C"
-                                            strokeWidth="1.5"
-                                            style={{ pathLength }}
-                                            initial={{ pathLength: 0 }}
-                                        />
-                                    </g>
-                                ))}
+                    {/* Network SVG */}
+                    <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', zIndex: 1, pointerEvents: 'none' }}>
+                        <path d="M 200 400 L 400 200 L 800 300" fill="none" stroke="var(--border-dark-strong)" strokeWidth="2" strokeDasharray="4 4" />
+                        <path d="M 400 200 L 500 500" fill="none" stroke="var(--border-dark-strong)" strokeWidth="2" strokeDasharray="4 4" />
+                    </svg>
 
-                                {/* Label below */}
-                                <text
-                                    x="160"
-                                    y="160"
-                                    fontFamily="var(--font-mono)"
-                                    fontSize="9"
-                                    fill="#999690"
-                                    letterSpacing="0.06em"
-                                >
-                                    Chatbots are clients. Helixar is the server.
-                                </text>
-                            </svg>
-                        </div>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 40, position: 'relative', zIndex: 2 }}>
+                        
+                        <NetworkNode name="SLACK_WORKSPACE" status="CONNECTED" data="[12,482] PACKETS/HR" color="#E5A822" />
+                        <NetworkNode name="WHATSAPP_API" status="CONNECTED" data="[4,119] PACKETS/HR" color="#22C55E" />
+                        <NetworkNode name="SMS_TWILIO" status="STANDBY" data="[0] PACKETS/HR" color="#6B6B72" />
+                        
+                    </div>
+
+                    <div style={{ position: 'absolute', bottom: 20, right: 20, fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--orange)' }}>
+                        FIG. 3 — SENSOR DISTRIBUTION NETWORK
                     </div>
                 </div>
             </div>
@@ -226,180 +102,34 @@ export default function Remotes() {
     )
 }
 
-/* ── Chat Panel (Claude/Slack/WhatsApp) ── */
-
-function ChatPanel({
-    label,
-    userMsg,
-    response,
-}: {
-    label: string
-    userMsg: string
-    response: string
-}) {
+function NetworkNode({ name, status, data, color }: { name: string, status: string, data: string, color: string }) {
     return (
-        <div
+        <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            whileHover={{ scale: 1.02 }}
             style={{
                 background: '#1A1D21',
-                borderRadius: 8,
+                border: '1px solid var(--border-dark-strong)',
                 padding: 24,
+                boxShadow: '8px 8px 0 #000'
             }}
         >
-            {/* Header */}
-            <div
-                style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: 10,
-                    color: '#999690',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.1em',
-                    marginBottom: 16,
-                }}
-            >
-                {label}
+            <div className="corner-bracket-tl" style={{ borderColor: 'rgba(255,255,255,0.2)' }} />
+            
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 24 }}>
+                <div style={{ width: 12, height: 12, background: color, borderRadius: '50%', boxShadow: `0 0 10px ${color}` }} className={status === 'CONNECTED' ? 'flicker' : ''} />
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color }}>{status}</div>
             </div>
 
-            {/* User message */}
-            <div
-                style={{
-                    background: 'rgba(255,255,255,0.06)',
-                    border: '1px solid rgba(255,255,255,0.08)',
-                    borderRadius: 8,
-                    padding: '12px 16px',
-                    marginBottom: 12,
-                }}
-            >
-                <div
-                    style={{
-                        fontFamily: 'var(--font-ui)',
-                        fontSize: 13,
-                        color: '#FAF9F7',
-                        lineHeight: 1.5,
-                    }}
-                >
-                    {userMsg}
-                </div>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: 32, color: '#fff', marginBottom: 12, lineHeight: 1 }}>
+                {name}
             </div>
-
-            {/* Response */}
-            <div
-                style={{
-                    display: 'flex',
-                    alignItems: 'flex-start',
-                    gap: 8,
-                }}
-            >
-                <div
-                    style={{
-                        width: 6,
-                        height: 6,
-                        borderRadius: '50%',
-                        background: '#FF5E2C',
-                        marginTop: 6,
-                        flexShrink: 0,
-                    }}
-                />
-                <div
-                    style={{
-                        fontFamily: 'var(--font-ui)',
-                        fontSize: 13,
-                        color: '#A09D9A',
-                        lineHeight: 1.5,
-                    }}
-                >
-                    {response}
-                </div>
+            
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'rgba(255,255,255,0.4)', background: 'rgba(0,0,0,0.5)', padding: '8px 12px', border: '1px solid rgba(255,255,255,0.05)' }}>
+                RX/TX: {data}
             </div>
-        </div>
-    )
-}
-
-/* ── Dashboard Panel ── */
-
-function DashboardPanel() {
-    return (
-        <div
-            style={{
-                background: '#1A1D21',
-                borderRadius: 8,
-                padding: 24,
-            }}
-        >
-            <div
-                style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: 10,
-                    color: '#999690',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.1em',
-                    marginBottom: 16,
-                }}
-            >
-                HELIXAR DASHBOARD
-            </div>
-
-            {/* Form fields */}
-            <div
-                style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: 10,
-                }}
-            >
-                <FormField label="Agent Name" value="Competitor Tracker" />
-                <FormField
-                    label="Task Description"
-                    value="Track pricing changes across Linear, Notion, Asana"
-                />
-                <FormField label="Schedule" value="Daily at 08:00 UTC" />
-                <div
-                    style={{
-                        background: 'var(--orange)',
-                        color: '#fff',
-                        fontFamily: 'var(--font-ui)',
-                        fontSize: 13,
-                        fontWeight: 600,
-                        padding: '10px 20px',
-                        borderRadius: 6,
-                        textAlign: 'center',
-                        marginTop: 4,
-                    }}
-                >
-                    Create Agent →
-                </div>
-            </div>
-        </div>
-    )
-}
-
-function FormField({ label, value }: { label: string; value: string }) {
-    return (
-        <div>
-            <div
-                style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: 9,
-                    color: '#999690',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.08em',
-                    marginBottom: 4,
-                }}
-            >
-                {label}
-            </div>
-            <div
-                style={{
-                    background: 'rgba(255,255,255,0.04)',
-                    border: '1px solid rgba(255,255,255,0.08)',
-                    borderRadius: 6,
-                    padding: '10px 14px',
-                    fontFamily: 'var(--font-ui)',
-                    fontSize: 13,
-                    color: '#FAF9F7',
-                }}
-            >
-                {value}
-            </div>
-        </div>
+        </motion.div>
     )
 }
